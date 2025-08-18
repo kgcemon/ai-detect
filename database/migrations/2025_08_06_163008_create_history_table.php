@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('type');
             $table->longText('data');
             $table->float('amount');
+            $table->json('response')->nullable();
             $table->timestamps();
         });
     }

@@ -23,6 +23,7 @@ return new class extends Migration
             $table->string('password');
             $table->enum('role',['admin','user'])->default('user');
             $table->boolean('status')->default(true);
+            $table->longText('fcm_token')->nullable();
             $table->rememberToken();
             $table->timestamps();
         });

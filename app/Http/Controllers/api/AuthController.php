@@ -71,4 +71,44 @@ class AuthController extends Controller
             'user' => $user,
         ]);
     }
+
+    public function profile(Request $request)
+    {
+        $user = $request->user();
+        return response()->json([
+            'error' => false,
+            'user' => $user,
+        ]);
+    }
+
+    public function updateProfile(Request $request)
+    {
+        $validated = $request->validate([
+            'name' => 'sometimes|string|max:255',
+            'image' => 'sometimes|file|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+        ]);
+
+        $user = $request->user();
+
+        // Handle image upload
+        if ($request->hasFile('image')) {
+            if ($user->image && file_exists(public_path('images/' . $user->image))) {
+                unlink(public_path('images/' . $user->image));
+            }
+
+            $image = $request->file('image');
+            $name = time() . '_' . uniqid() . '.' . $image->getClientOriginalExtension();
+            $image->move(public_path('images'), $name);
+
+            $validated['image'] = $name;
+        }
+
+        // update here
+        $user->update($validated);
+
+        return response()->json([
+            'message' => 'Profile updated successfully',
+            'user' => $user
+        ]);
+    }
 }

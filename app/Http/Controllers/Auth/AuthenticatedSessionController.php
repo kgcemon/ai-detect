@@ -16,7 +16,7 @@ class AuthenticatedSessionController extends Controller
      */
     public function create(): View
     {
-        return view('static-sign-in');
+        return view('login-session');
     }
 
     /**

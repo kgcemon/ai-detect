@@ -12,6 +12,7 @@ class History extends Model
         'type',
         'data',
         'amount',
+        'response'
     ];
 
     public function user(){
